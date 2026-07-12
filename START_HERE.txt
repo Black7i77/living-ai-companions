@@ -1,0 +1,16 @@
+LIVING AI COMPANIONS — START HERE
+
+1. Open a terminal in this folder.
+2. Run:
+
+   chmod +x install.sh run.sh
+   ./install.sh
+   ./run.sh
+
+3. Choose Luxion, Talon, or Pip.
+4. Click the creature to open local AI chat.
+5. If chat says Ollama is offline, run this in another terminal:
+
+   ollama serve
+
+The default Ollama model is llama3.2. Change it in the app Settings if needed.
