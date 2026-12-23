@@ -208,6 +208,13 @@ class MemoryStore:
             "INSERT INTO messages(creature, role, content, created_at) VALUES (?, ?, ?, ?)",
             (creature, role, content, int(time.time())),
         )
+        # Retention deletes history. Preserve existing chats unless explicitly enabled.
+        if os.environ.get("COMPANIONS_TRIM_HISTORY") == "1":
+            self.db.execute(
+                "DELETE FROM messages WHERE creature = ? AND id < "
+                "(SELECT id FROM messages WHERE creature = ? ORDER BY id DESC LIMIT 1 OFFSET 499)",
+                (creature, creature),
+            )
         self.db.commit()
 
     def recent(self, creature: str, limit: int = 16) -> list[dict[str, str]]:
